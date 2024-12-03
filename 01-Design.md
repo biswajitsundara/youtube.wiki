@@ -18,11 +18,12 @@
 * **State Management**: Context API, Redux Toolkit, or another library?
 * **Form Handling**: React Hook Form for managing form elements (e.g., comments, search).
 * **Bundler**: Decide on the bundler (e.g., Webpack, Vite) and method to create the React app (e.g., Create React App, Vite).
+* **Testing**: Testing library JET etc.
 
 # Planning (Low level design)
 The items discussed above are the high-level design. Then we need to plan low-level design
 
-**Wireframe Creation**
+## 1. Wireframe Creation
 
 * Home Page:
     * Header: Contains the hamburger menu, YouTube logo, search bar, and profile icon.
@@ -33,7 +34,7 @@ The items discussed above are the high-level design. Then we need to plan low-le
     * Video Content: The main video player, with a suggestion panel on the side.
     * Comments Section: Below the video content.
 
-## Components to Create
+## 2. Components to Create
 * **Header Component:** For the site’s navigation and branding.
 * **Sidebar Component:** For the links and menu options.
 * **Button List Component:** For the pill-style button group.
