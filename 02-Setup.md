@@ -10,4 +10,7 @@ Then install the packages.
 ## 2. Install tailwind
 Configure tailwind - https://tailwindcss.com/docs/guides/vite
 * In google just search "tailwind vite"
+* `npm install -D tailwindcss postcss autoprefixer`
+* Create `tailwind.config.js` and add the config
+* import tailwind to `index.css` 
 
