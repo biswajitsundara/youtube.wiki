@@ -39,6 +39,6 @@ regionCode = IN
 ## Create constants file
 * under utils create a constant file `constants.js`
 ```js
-export const REACT_APP_GOOGLE_API_KEY = e83543sdfshdfytesxxyyu
-export const YOUTUBE_VIDEOS_API = "https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&chart=mostPopular&maxResults=50&regionCode=IN&key="+REACT_APP_GOOGLE_API_KEY
+const REACT_APP_GOOGLE_API_KEY = "e83543sdfshdfytesxxyyu";
+export const YOUTUBE_VIDEOS_API = "https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&chart=mostPopular&maxResults=50&regionCode=IN&key="+REACT_APP_GOOGLE_API_KEY;
 ```
