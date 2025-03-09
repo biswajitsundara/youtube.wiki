@@ -76,8 +76,3 @@ function App() {
 
 export default App;
 ```
-
-## Update the Header component
-* useDispatch is a hook, through which we will dispatch a function
-```js
-```
