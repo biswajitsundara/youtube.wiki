@@ -75,9 +75,9 @@ function VideoCard({info}) {
   return <div className="p-2 m-2 w-72">
     <img src={thumbnails.medium.url} alt="thumbnail" />
     <ul>
-        <li className="font-bold">{title}</li>
+        <li className="font-bold py-2">{title}</li>
         <li>{channelTitle}</li>
-        <li>{statistics.viewCount}</li>
+        <li>{statistics.viewCount} views</li>
     </ul>
   </div>;
 }
