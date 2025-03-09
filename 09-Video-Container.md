@@ -62,3 +62,65 @@ function VideoContainer() {
 
 export default VideoContainer;
 ```
+
+## 3. Update the Video Card
+```js
+import React from "react";
+
+function VideoCard({info}) {
+    console.log(info);
+
+  const {snippet, statistics} = info;
+  const {channelTitle, title, thumbnails} = snippet;
+  return <div className="p-2 m-2 w-72">
+    <img src={thumbnails.medium.url} alt="thumbnail" />
+    <ul>
+        <li className="font-bold">{title}</li>
+        <li>{channelTitle}</li>
+        <li>{statistics.viewCount}</li>
+    </ul>
+  </div>;
+}
+
+export default VideoCard;
+```
+
+## 4. Update the video container
+* Iterate the videos array
+
+```js
+import React, { useEffect, useState } from "react";
+import { YOUTUBE_VIDEOS_API } from "../../../../util/constants";
+import VideoCard from "./VideoCard";
+
+function VideoContainer() {
+  const [videos, setVideos] = useState([]);
+  useEffect(() => {
+    getVideos();
+  }, []);
+
+  const getVideos = async () => {
+    const response = await fetch(YOUTUBE_VIDEOS_API);
+    const data = await response.json();
+    setVideos(data.items);
+  };
+
+  if(videos.length <=0){
+    return null;
+  }
+  
+  return (
+    <div className="flex flex-wrap">
+      {
+        videos.map((videoItem)=>(
+            <VideoCard info={videoItem}/>
+        ))
+      }
+      
+    </div>
+  );
+}
+
+
+export default VideoContainer;
+```
