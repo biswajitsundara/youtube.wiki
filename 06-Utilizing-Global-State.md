@@ -45,3 +45,7 @@ function Sidebar() {
     </div>
   )
 } 
+
+## 3. Validate
+Now go to the UI and click the hamburger menu multiple times
+* We will observe the sidebar toggles as we click on the hamburger menu.
