@@ -76,3 +76,28 @@ export default WatchPage
  const [searchParams, setSearchParams] = useSearchParams();
  console.log(searchParams.get('v'))
 ```
+
+## 5. Add youtube style
+* Go to youtube watch page
+* Right click on the video -> copy embeded code
+* Make sure to change the naming conventions of attributes
+* E.g frameBorder instead of frameborder, allowFullScreen instead of allowfullscreen
+* Then add the styles to the div, iFrame
+* Add the id to the src, so it loads the same video that's selected.
+```js
+return (
+    <div className="px-20 py-10">
+      <iframe
+        className="rounded-lg"
+        width="866"
+        height="487"
+        src= {"https://www.youtube.com/embed/"+searchParams.get("v")}
+        title="&#39;Chokhat&#39; की Founder के Positive Mindset ने किया Sharks को Impress |Shark Tank India S4| Full Pitch"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      ></iframe>
+    </div>
+  );
+```
