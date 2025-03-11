@@ -163,3 +163,47 @@ const [searchQuery, setSearchQuery] = useState("");
   },[searchQuery]);
 ```
 ## 6. Suggestions Panel
+* Create suggestions state
+* Set the suggestions
+* Add the suggestions panel below the search bar (input & the button)
+* Add styles
+```js
+const [suggestions, setSuggestions] = useState([]);
+
+const getSearchSuggestions = async () => {
+    console.log("API search = " + searchQuery);
+    const response = await fetch(YOUTUBE_SEARCH_API + searchQuery);
+    const data = await response.json();
+    setSuggestions(data[1]);
+  };
+
+
+{/* 2. Middle part */}
+      <div className="col-span-10 px-10" name="header-middle">
+        <div>
+          <input
+            type="text"
+            className="px-5 p-2 w-1/2 rounded-l-full border border-gray-400"
+            placeholder="Search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <button className="p-2 px-4 border border-gray-400 text-white rounded-md rounded-r-full bg-gray-100">
+            🔍
+          </button>
+        </div>
+
+        <div className="fixed py-2 px-5 bg-white w-[36.5rem] shadow-lg rounded-lg">
+          <ul>
+            {suggestions.map((suggestion) => (
+              <li
+                key={suggestion}
+                className="py-2 cursor-pointer hover:bg-gray-100"
+              >
+                🔍 {suggestion}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+```
