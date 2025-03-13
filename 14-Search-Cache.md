@@ -50,8 +50,8 @@ const dispatch = useDispatch();
 useEffect(() => {
 
     const timer = setTimeout(() => {
-      if(searchCache["searchQuery"]){
-        setSuggestions(searchCache["searchQuery"])
+      if(searchCache[searchQuery]){
+        setSuggestions(searchCache[searchQuery])
       }
       else {
         getSearchSuggestions();
