@@ -88,4 +88,5 @@ const getSearchSuggestions = async () => {
 ## Enhance
 * The cache will work fine, in one session the user might not search lakhs of results
 * However there's a scope of improvement, use LRU cache
-* Restrict the cache to store only 100 results.
+* Restrict the cache to store only 100 results (100 keys)
+* If the results grow more then start removing from the top.
