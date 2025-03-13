@@ -82,3 +82,10 @@ const getSearchSuggestions = async () => {
 * Go to the app
 * Search something, check in the redux extension
 * It should show the cache.
+* Now press back space to delete characters, and check network tab
+* It won't make any network calls because the results are already cached.
+
+## Enhance
+* The cache will work fine, in one session the user might not search lakhs of results
+* However there's a scope of improvement, use LRU cache
+* Restrict the cache to store only 100 results.
