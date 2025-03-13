@@ -9,3 +9,76 @@ Go to you tube and search something
 * Let's build a search cache in redux store
 * When we type something, it will store the results in cache
 * So when we press backspace, for the same strings which are already available it won't make API calls.
+
+## Create a redux store
+* Create a redux store `searchSlice`
+```js
+import { createSlice } from "@reduxjs/toolkit";
+
+const searchSlice = createSlice({
+  name: "search",
+  initialState: {}, 
+  reducers: {
+    cacheResults: (state, action) => {
+      Object.assign(state, action.payload);
+    },
+  },
+});
+
+export const { cacheResults } = searchSlice.actions;
+
+export default searchSlice.reducer;
+```
+
+## Use the store cache
+* When we search something lets say "ip"
+* Our search query will be ip
+* And the results we will get
+```console
+//search cache
+{
+  "ip" : ["iPhone 14", "iphone 13"]
+}
+```
+```js
+import {cacheResults} from "../../util/searchSlice";
+import { useDispatch, useSelector } from "react-redux";
+
+const searchCache = useSelector(store => store.search);
+const dispatch = useDispatch();
+
+useEffect(() => {
+
+    const timer = setTimeout(() => {
+      if(searchCache["searchQuery"]){
+        setSuggestions(searchCache["searchQuery"])
+      }
+      else {
+        getSearchSuggestions();
+      }
+        
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
+
+
+
+
+const getSearchSuggestions = async () => {
+    const response = await fetch(YOUTUBE_SEARCH_API + searchQuery);
+    const data = await response.json();
+    setSuggestions(data[1]);
+
+    //update the cache
+    dispatch(cacheResults({
+      [searchQuery]: data[1]
+    }));
+
+  };
+```
+* Go to the app
+* Search something, check in the redux extension
+* It should show the cache.
