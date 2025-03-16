@@ -109,3 +109,45 @@ function CommentsContainer() {
   );
 }
 ```
+
+## 4. Adding Replies
+* Every comment has list of comments as replies
+* Let's try to play around with comments list
+```js
+function CommentList({ comments }) {
+  return comments.map((comment, index) => (
+    <div>
+      <Comment key={index} data={comment} />
+
+      <div className="pl-5 ml-5 border border-l-black">
+        <Comment key={index} data={comment} />
+        <Comment key={index} data={comment} />
+        <Comment key={index} data={comment} />
+        <Comment key={index} data={comment} />
+      </div>
+    </div>
+  ));
+}
+```
+* Replies also nothing but a list of comments
+* So it's simple create a recursion and add CommentsList component
+* The data for this comments list will be replies
+```js
+import React from "react";
+import Comment from "./Comment";
+
+function CommentList({ comments }) {
+  return comments.map((comment, index) => (
+    <div>
+      <Comment key={index} data={comment} />
+
+      <div className="pl-5 ml-5 border border-l-black">
+        <CommentList comments={comment.replies} />
+      </div>
+    </div>
+  ));
+}
+
+export default CommentList;
+```
+
