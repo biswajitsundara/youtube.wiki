@@ -77,7 +77,7 @@ useEffect(() => {
   }, []);
 ```
 
-## 5. Chat slice
+## 5. Create global state to store messages
 * Creating a chat slice.
 * All the messages we will store in the chat slice redux store.
 ```js
@@ -111,9 +111,84 @@ const store = configureStore({
 
 export default store;
 ```
+* Now go to the app, open redux extension
+* You will notice chat state under the state tab.
 
-## 3. Message Rolling
+## 6. Add/fetch messages from the store
+* Open the app, you will observe the message is keep on getting added
+* we will observe one issue, the message will overflow from the container
+* So add `overflow-y-scroll`
+* Check the redux store in the extension, we can see all the messages
+```js
+import { useDispatch, useSelector } from "react-redux";
+import { addMessage } from "../../../util/chatSlice";
+
+const dispatch = useDispatch();
+const chatMessages = useSelector((store) => store.chat.messages);
+
+useEffect(() => {
+    const i = setInterval(() => {
+
+      dispatch(
+        addMessage({
+          name: "Biswajit Sundara"
+          message: "Hello world",
+        })
+      );
+    }, 2000);
+
+    return () => clearInterval(i);
+  }, []);
+
+ return (
+      <div className="w-full h-[487px] border border-gray-300 rounded-lg bg-slate-100 overflow-y-scroll">
+        {chatMessages.map((c, i) => (
+          <ChatMessage key={i} name={c.name} message={c.message} />
+        ))}
+      </div>
+ )
+
+export default LiveChat;
+```
+
+## 7. Create random name/messages
+* Search in google, "random name js"
+* or Go to this page - https://stackoverflow.com/questions/54708626/random-name-generator-works
+* use this code to generate random names.
+* Create a file src/helper/helper.js
+```js
+export function generateRandomName() {
+  var nameList = ["Time","Past","Future"];
+  return nameList[Math.floor(Math.random() * nameList.length)];
+}
+
+export function getRandomMessage() {
+  const messages = ["Hello, how are you today? 😊","Good things come to those who wait. ⏳"];
+  const randomIndex = Math.floor(Math.random() * messages.length);
+  return messages[randomIndex];
+}
+```
+* add the random name/messages to the live chat component
+```js
+import { generateRandomName, getRandomMessage } from "../../../helper/helper";
+
+  useEffect(() => {
+    const i = setInterval(() => {
+      dispatch(
+        addMessage({
+          name: generateRandomName(),
+          message: getRandomMessage(),
+        })
+      );
+    }, 2000);
+
+    return () => clearInterval(i);
+  }, []);
+```
+
+## 8. Message Rolling
 * We will observe the messages are displaying top to bottom
+* But in the youtube chat, the new messages should be added at the bottom
 * We need to fix two things
 * First in the UI, the messages should display from the bottom to up (flex-reverse)
 * Then in the messages array we need to add at the top (unshift)
@@ -147,7 +222,7 @@ const chatSlice = createSlice({
 })
 ```
 
-## 4. Performance improvement
+## 9. Performance improvement
 * If we keep our page open for sometime
 * The comments will be added in certain time interval & crash our page
 * What can we do is, once the message reaches to a particular count, start removing from the top
@@ -171,4 +246,43 @@ const chatSlice = createSlice({
        }
     }
 })
+```
+## 10. Typing a message
+* Create a form - add an input box & a button
+* Once we type and press enter the form will be submitted
+* Add `e.preventDefault()` else it will try to navigate and won't execute the methods
+* clear the input box after pressing enter by adding `setLiveMessage('')`
+```js
+//LiveChat.js
+
+const [liveMessage, setLiveMessage] = useState("");
+
+return (
+    <>
+      <div className="w-full h-[487px] border border-gray-300 rounded-lg bg-slate-100 overflow-y-scroll flex flex-col-reverse">
+        {chatMessages.map((c, i) => (
+          <ChatMessage key={i} name={c.name} message={c.message} />
+        ))}
+      </div>
+
+      <form className="w-full border border-gray-300 rounded-lg" onSubmit={(e)=>{
+        e.preventDefault();
+        dispatch(addMessage({
+          name: 'you',
+          message: liveMessage
+        }))
+        setLiveMessage('');
+      }}>
+        <input
+          className="p-2 w-3/4"
+          type="text"
+          value={liveMessage}
+          onChange={(e) => {
+            setLiveMessage(e.target.value);
+          }}
+        />
+        <button className="w-1/4">Send</button>
+      </form>
+    </>
+  );
 ```
