@@ -69,7 +69,34 @@ export default LiveChat;
 * We need to fix two things
 * First in the UI, the messages should display from the bottom to up (flex-reverse)
 * Then in the messages array we need to add at the top (unshift)
+
 ```js
+//LiveChat.jsx
+//Add the tailwind class `overflow-y-scroll flex flex-col-reverse`
+return (
+    <div className="w-full h-[487px] border border-gray-300 rounded-lg bg-slate-100 overflow-y-scroll flex flex-col-reverse">
+      {chatMessages.map((c, i) => (
+        <ChatMessage key={i} name={c.name} message={c.message} />
+      ))}
+    </div>
+  );
+```
+
+```js
+//chatSlice.jsx
+//instead of push, use unshift
+const chatSlice = createSlice({
+    name: 'chat',
+    initialState: {
+        messages: []
+    },
+    reducers: {
+       addMessage: (state, action) => {
+        state.messages.unshift(action.payload);
+          //state.messages.push(action.payload);
+       }
+    }
+})
 ```
 
 ## 4. Performance improvement
