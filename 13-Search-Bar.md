@@ -207,3 +207,5 @@ const getSearchSuggestions = async () => {
         </div>
       </div>
 ```
+
+NOTE: when we search for iphone, and select any suggestions -> it should search
