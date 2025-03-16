@@ -4,18 +4,18 @@
 * There's a problem, if there are thousands of comments, and we add them all to our application, it will bloat and the page will hang.
 * It should continuously re-render the component to display the updated data
 * two ways we can deal with data
-### Web Sockets
+#### Web Sockets
 * UI <---> service
 * No regular interval
 * The initial handshake takes time
 * Then data flows smoothly
 
-### API Polling
+#### API Polling
 * UI <----> service
 * Regular interval
 * UI will fetch data from the backend on regular intervals.
 
-### Which One to use
+#### Which One to use
 * The question is when to use `websockets` vs `api polling`
 * When we send email, it doesn't matter if we receive after 10 seconds
 * So apps like Gmail can use API polling, so lets say it will poll every 10 seconds and if there's any new email, displays it
@@ -26,6 +26,45 @@
 * Similarly for live chat applications such as whatsapp, when two persons are texting each other
 * We can't have delays, so websockets needs to be used.
 
+#### Youtube chat
+* Search `live` in youtube
+* Go to networks section -> you will see it's polling in certain inverval
+* Scroll and go towards waterfall tab, you will the time interval
+* Filter for `get_live_chat`
+* In the response check for `continuationContents -> actions`
+* We can see author name, message, author photo also
+```js
+"actions": [
+                {
+                    "addChatItemAction": {
+                        "item": {
+                            "liveChatTextMessageRenderer": {
+                                "message": {
+                                    "runs": [
+                                        {
+                                            "text": "hiii"
+                                        }
+                                    ]
+                                },
+                                "authorName": {
+                                    "simpleText": "army lover Dubey"
+                                },
+                                "authorPhoto": {
+                                    "thumbnails": [
+                                        {
+                                            "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_
+                                               s6SDJanaIzjojS0L6E=s32-c-k-c0x00ffffff-no-rj",
+                                            "width": 32,
+                                            "height": 32
+                                        },
+                                        {
+                                            "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_
+                                              s6SDJanaIzjojS0L6E=s64-c-k-c0x00ffffff-no-rj",
+                                            "width": 64,
+                                            "height": 64
+                                        }
+                                    ]
+```
 
 ## 2. Chat Message component
 ```js
