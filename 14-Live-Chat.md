@@ -25,3 +25,40 @@
 * As the share price can impact, so using web sockets makes more sense.
 * Similarly for live chat applications such as whatsapp, when two persons are texting each other
 * We can't have delays, so websockets needs to be used.
+
+
+## ChatMessage component
+```js
+import React from 'react'
+
+function ChatMessage({name, message}) {
+  return (
+    <div className='flex items-center pt-3 px-3'>
+       <img className="h-6 w-6" src="https://as1.ftcdn.net/jpg/02/59/39/46/1000_F_259394679_GGA8JJAEkukYJL9XXFH2JoC3nMguBPNH.jpg" alt="user" />
+      <span className='font-bold px-4'>{name}</span>
+      <span>{message}</span>
+    </div>
+  )
+}
+
+export default ChatMessage
+```
+
+## LiveChat component
+```js
+import React from 'react'
+import ChatMessage from './ChatMessage'
+
+function LiveChat() {
+  return (
+    <div className='w-full h-[487px] border border-gray-300 rounded-lg bg-slate-100'>
+      <ChatMessage name="Biswajit" message="Hello world" />
+      <ChatMessage name="Biswajit" message="Hello world" />
+      <ChatMessage name="Biswajit" message="Hello world" />
+      <ChatMessage name="Biswajit" message="Hello world" />
+    </div>
+  )
+}
+
+export default LiveChat;
+```
