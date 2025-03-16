@@ -15,7 +15,7 @@
 * Regular interval
 * UI will fetch data from the backend on regular intervals.
 
-## 2. Which One to use
+### Which One to use
 * The question is when to use `websockets` vs `api polling`
 * When we send email, it doesn't matter if we receive after 10 seconds
 * So apps like Gmail can use API polling, so lets say it will poll every 10 seconds and if there's any new email, displays it
@@ -27,7 +27,7 @@
 * We can't have delays, so websockets needs to be used.
 
 
-## ChatMessage component
+## 2. ChatMessage component
 ```js
 import React from 'react'
 
@@ -44,7 +44,7 @@ function ChatMessage({name, message}) {
 export default ChatMessage
 ```
 
-## LiveChat component
+## 3. LiveChat component
 ```js
 import React from 'react'
 import ChatMessage from './ChatMessage'
@@ -61,4 +61,39 @@ function LiveChat() {
 }
 
 export default LiveChat;
+```
+
+
+## 3. Message Rolling
+* We will observe the messages are displaying top to bottom
+* We need to fix two things
+* First in the UI, the messages should display from the bottom to up (flex-reverse)
+* Then in the messages array we need to add at the top (unshift)
+```js
+```
+
+## 4. Performance improvement
+* If we keep our page open for sometime
+* The comments will be added in certain time interval & crash our page
+* What can we do is, once the message reaches to a particular count, start removing from the top
+```js
+//Declare a constant in the constants file (constants.js)
+//We can create constants as per different devices also (e.g desktop, mobile etc)
+export const LIVE_CHAT_OFFSET = 10;
+
+
+//Update the chatSlice.js
+//So as soon as it reaches the offset count, it will remove one element
+const chatSlice = createSlice({
+    name: 'chat',
+    initialState: {
+        messages: []
+    },
+    reducers: {
+       addMessage: (state, action) => {
+        state.messages.splice(LIVE_CHAT_OFFSET, 1);
+        state.messages.unshift(action.payload);
+       }
+    }
+})
 ```
