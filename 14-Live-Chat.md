@@ -35,36 +35,49 @@
 * We can see author name, message, author photo also
 ```js
 "actions": [
-                {
-                    "addChatItemAction": {
-                        "item": {
-                            "liveChatTextMessageRenderer": {
-                                "message": {
-                                    "runs": [
-                                        {
-                                            "text": "hiii"
-                                        }
-                                    ]
-                                },
-                                "authorName": {
-                                    "simpleText": "army lover Dubey"
-                                },
-                                "authorPhoto": {
-                                    "thumbnails": [
-                                        {
-                                            "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_
-                                               s6SDJanaIzjojS0L6E=s32-c-k-c0x00ffffff-no-rj",
-                                            "width": 32,
-                                            "height": 32
-                                        },
-                                        {
-                                            "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_
-                                              s6SDJanaIzjojS0L6E=s64-c-k-c0x00ffffff-no-rj",
-                                            "width": 64,
-                                            "height": 64
-                                        }
-                                    ]
+
+{
+  "addChatItemAction": {
+    "item": {
+      "liveChatTextMessageRenderer": {
+        "message": {
+          "runs": [
+            {
+              "text": "hiii"
+            }
+          ]
+        },
+        "authorName": {
+          "simpleText": "army lover Dubey"
+        },
+        "authorPhoto": {
+          "thumbnails": [
+            {
+              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_s6SDJanaIzjojS0L6E=s32-c-k-c0x00ffffff-no-rj",
+              "width": 32,
+              "height": 32
+            },
+            {
+              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_s6SDJanaIzjojS0L6E=s64-c-k-c0x00ffffff-no-rj",
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+              
+]
 ```
+* If you scroll back and forth, you will notice youtube is removing messages from the top
+* However it's so smart, if you scroll up, stay there, it will not remove the top message
+* The message count, the duration can vary based on the devices even the browser version
+* E.g youtube may design for chrome you delete after 200 messages but for IE you delete after 15 messages
+* Since IE performance is slower compared to chrome.
+* type this in console `document.getElementsByTagName("yt-live-chat-text-message-renderer");`
+* Keep checking the count, after a certain number like 238 or so it won't increase more.
 
 ## 2. Chat Message component
 ```js
