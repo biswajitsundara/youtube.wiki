@@ -10,7 +10,7 @@ Lets build two components
 * Comment - which will carry individual comment
 * Comments - which will carry all the comments.
 
-## Comment
+## 1. Comment
 ```js
 import React from 'react'
 
@@ -30,7 +30,7 @@ function Comment({data}) {
 export default Comment;
 ```
 
-## Comments
+## 2. Comments
 ```js
 import React from "react";
 import Comment from "./comments/Comment";
@@ -79,4 +79,33 @@ function CommentsContainer() {
 }
 
 export default CommentsContainer;
+```
+
+## 3. Comments List
+* Now lets add one more component `CommentsList`
+* So comments list will hold all the comments
+* And the comments component will hold, comments list
+
+```js
+import React from "react";
+import Comment from "./Comment";
+
+function CommentList({ comments }) {
+  return comments.map((comment, index) => (
+    <Comment key={index} data={comment} />
+  ));
+}
+
+export default CommentList;
+```
+* Update the comments component
+```js
+function CommentsContainer() {
+  return (
+    <div className="px-20">
+      <h1 className="text-2xl font-bold mb-4">Comments:</h1>
+      <CommentList comments={commentsData}/>
+    </div>
+  );
+}
 ```
