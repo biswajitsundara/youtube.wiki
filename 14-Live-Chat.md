@@ -27,14 +27,15 @@
 * We can't have delays, so websockets needs to be used.
 
 
-## 2. ChatMessage component
+## 2. Chat Message component
 ```js
 import React from 'react'
 
 function ChatMessage({name, message}) {
   return (
     <div className='flex items-center pt-3 px-3'>
-       <img className="h-6 w-6" src="https://as1.ftcdn.net/jpg/02/59/39/46/1000_F_259394679_GGA8JJAEkukYJL9XXFH2JoC3nMguBPNH.jpg" alt="user" />
+       <img className="h-6 w-6" src="https://as1.ftcdn.net/jpg/02/59/39/46/
+        1000_F_259394679_GGA8JJAEkukYJL9XXFH2JoC3nMguBPNH.jpg" alt="user" />
       <span className='font-bold px-4'>{name}</span>
       <span>{message}</span>
     </div>
@@ -63,6 +64,53 @@ function LiveChat() {
 export default LiveChat;
 ```
 
+## 4. Add the API Polling
+* In the console you will see its adding `API Polling`
+```js
+//LiveChat.js
+useEffect(() => {
+    const i = setInterval(() => {
+      console.log("API polling");
+    }, 2000);
+
+    return () => clearInterval(i);
+  }, []);
+```
+
+## 5. Chat slice
+* Creating a chat slice.
+* All the messages we will store in the chat slice redux store.
+```js
+import { createSlice } from "@reduxjs/toolkit";
+
+const chatSlice = createSlice({
+    name: 'chat',
+    initialState: {
+        messages: []
+    },
+    reducers: {
+       addMessage: (state, action) => {
+          state.messages.push(action.payload);
+       }
+    }
+})
+
+export const {addMessage} = chatSlice.actions;
+export default chatSlice.reducer;
+```
+* Add the chat slice to the store
+```js
+//store.js
+import chatSlice from "./chatSlice";
+
+const store = configureStore({
+    reducer: {
+        chat: chatSlice,
+    }
+})
+
+export default store;
+```
 
 ## 3. Message Rolling
 * We will observe the messages are displaying top to bottom
