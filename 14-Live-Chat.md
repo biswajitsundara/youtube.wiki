@@ -53,12 +53,12 @@
         "authorPhoto": {
           "thumbnails": [
             {
-              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_s6SDJanaIzjojS0L6E=s32-c-k-c0x00ffffff-no-rj",
+              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR",
               "width": 32,
               "height": 32
             },
             {
-              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR_s6SDJanaIzjojS0L6E=s64-c-k-c0x00ffffff-no-rj",
+              "url": "https://yt4.ggpht.com/ytc/AIdro_m59FBC3c5oZdmsVf6W1HUR",
               "width": 64,
               "height": 64
             }
